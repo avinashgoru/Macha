@@ -1,9 +1,13 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Header from './components/navigation/Header/Header';
 import Footer from './components/footer/Footer/Footer';
 import ErrorBoundary from './components/common/ErrorBoundary/ErrorBoundary';
 import Loading from './components/common/Loading/Loading';
+import { useCart } from './hooks/useCart';
+import { useFavorites } from './hooks/useFavorites';
+import { useOrders } from './hooks/useOrders';
+import { usePreferences } from './hooks/usePreferences';
 
 // Critical route loaded immediately
 import Home from './pages/Home';
@@ -16,53 +20,27 @@ const Locations = lazy(() => import('./pages/Locations'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Order = lazy(() => import('./pages/Order'));
 const Checkout = lazy(() => import('./pages/Checkout'));
+const OrderHistory = lazy(() => import('./pages/OrderHistory'));
+const OrderDetail = lazy(() => import('./pages/OrderDetail'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 function App() {
-  const [cart, setCart] = useState([]);
+  const { cart, cartCount, handleAddToCart: baseAddToCart, handleUpdateQuantity, handleRemoveItem, handleClearCart } = useCart();
+  const { favorites, handleToggleFavorite } = useFavorites();
+  const { orders, handleCreateOrder } = useOrders();
+  const { preferences, savePreferences } = usePreferences();
 
   const handleAddToCart = (item) => {
-    setCart(prevCart => {
-      const existingItemIndex = prevCart.findIndex(i => i.cartItemId === item.cartItemId);
-      if (existingItemIndex >= 0) {
-        // Increase quantity of existing item
-        const updatedCart = [...prevCart];
-        const existingItem = updatedCart[existingItemIndex];
-        updatedCart[existingItemIndex] = {
-          ...existingItem,
-          quantity: existingItem.quantity + item.quantity,
-          totalPrice: existingItem.totalPrice + item.totalPrice
-        };
-        return updatedCart;
-      }
-      return [...prevCart, item];
+    // Save valid preferences organically
+    savePreferences(item.selectedOptions);
+    baseAddToCart(item);
+  };
+
+  const handleReorder = (items) => {
+    items.forEach(item => {
+      baseAddToCart(item);
     });
   };
-
-  const handleUpdateQuantity = (cartItemId, delta) => {
-    setCart(prevCart => {
-      return prevCart.map(item => {
-        if (item.cartItemId === cartItemId) {
-          const newQuantity = Math.max(1, item.quantity + delta);
-          return {
-            ...item,
-            quantity: newQuantity,
-            totalPrice: item.unitPrice * newQuantity
-          };
-        }
-        return item;
-      });
-    });
-  };
-
-  const handleRemoveItem = (cartItemId) => {
-    setCart(prevCart => prevCart.filter(item => item.cartItemId !== cartItemId));
-  };
-
-  const handleClearCart = () => {
-    setCart([]);
-  };
-
-  const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
     <ErrorBoundary>
@@ -74,14 +52,17 @@ function App() {
           <ErrorBoundary>
             <Suspense fallback={<Loading fullScreen={true} message="Loading page content..." />}>
               <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/menu" element={<Menu />} />
-                <Route path="/menu/:productId" element={<ProductDetail onAddToCart={handleAddToCart} />} />
+                <Route path="/" element={<Home favorites={favorites} onToggleFavorite={handleToggleFavorite} />} />
+                <Route path="/menu" element={<Menu favorites={favorites} onToggleFavorite={handleToggleFavorite} />} />
+                <Route path="/menu/:productId" element={<ProductDetail onAddToCart={handleAddToCart} favorites={favorites} onToggleFavorite={handleToggleFavorite} preferences={preferences} />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/locations" element={<Locations />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/order" element={<Order cart={cart} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} />} />
-                <Route path="/order/checkout" element={<Checkout cart={cart} onClearCart={handleClearCart} />} />
+                <Route path="/order/checkout" element={<Checkout cart={cart} onClearCart={handleClearCart} onCreateOrder={handleCreateOrder} />} />
+                <Route path="/orders" element={<OrderHistory orders={orders} />} />
+                <Route path="/orders/:orderId" element={<OrderDetail orders={orders} onReorder={handleReorder} />} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
           </ErrorBoundary>

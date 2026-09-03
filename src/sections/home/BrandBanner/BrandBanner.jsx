@@ -9,8 +9,7 @@ export default function BrandBanner() {
         <div className="brand-banner-content">
           <p className="brand-banner-eyebrow">The Philosophy</p>
           <h2 className="brand-banner-statement">
-            Cultivated with <span className="italic">patience.</span><br />
-            Served with <span className="italic">intention.</span>
+            RELAX. <span className="italic">SIP.</span> ENJOY.
           </h2>
           <p className="brand-banner-description">
             We believe in the quiet power of a single cup. Every leaf is shade-grown, stone-ground, and prepared to honor centuries of Japanese tradition—bringing a moment of absolute calm to your modern life.

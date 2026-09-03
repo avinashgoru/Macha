@@ -1,0 +1,201 @@
+.locations-page {
+  display: flex;
+  flex-direction: column;
+}
+
+/* SECTION 1: HERO */
+.locations-hero {
+  padding: var(--space-16) 0 var(--space-8);
+  text-align: center;
+  background-color: var(--color-background);
+}
+
+.locations-hero-title {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-4);
+  color: var(--color-primary-dark);
+}
+
+/* SECTION 2 & 3: LOCATION CARDS */
+.locations-grid-section {
+  padding: var(--space-8) 0 var(--space-16);
+  background-color: var(--color-background);
+}
+
+.locations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+.location-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+}
+
+.location-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.location-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.location-badge {
+  background-color: var(--color-surface-hover);
+  color: var(--color-primary-dark);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.location-name {
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+
+.location-neighborhood {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.location-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.location-detail-row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  color: var(--color-text-muted);
+}
+
+.location-detail-icon {
+  color: var(--color-primary-light);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.location-description {
+  margin-top: var(--space-4);
+  line-height: 1.6;
+}
+
+.location-actions {
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+
+/* SECTION 4: FEATURED LOCATION */
+.featured-location {
+  padding: var(--space-16) 0;
+  background-color: var(--color-surface);
+}
+
+.featured-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.featured-visual {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.featured-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-content {
+  padding-left: var(--space-6);
+}
+
+/* SECTION 5 & 6: VISIT INFORMATION & CTA */
+.visit-information {
+  padding: var(--space-16) 0;
+  background-color: var(--color-background);
+  text-align: center;
+}
+
+.visit-info-box {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.visit-info-text {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.4;
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-2);
+}
+
+.cta-group {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .featured-layout {
+    gap: var(--space-6);
+  }
+  .featured-content {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .locations-hero {
+    padding: var(--space-12) 0 var(--space-6);
+  }
+  
+  .locations-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .featured-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  
+  .featured-visual {
+    order: -1;
+  }
+  
+  .visit-info-text {
+    font-size: 1.5rem;
+  }
+}

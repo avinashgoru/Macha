@@ -6,7 +6,7 @@ import Button from '../../components/buttons/Button/Button';
 import { formatCurrency } from '../../utils/formatCurrency';
 import './Checkout.css';
 
-export default function Checkout({ cart = [], onClearCart }) {
+export default function Checkout({ cart = [], onClearCart, onCreateOrder }) {
   const navigate = useNavigate();
   const formRef = useRef(null);
   
@@ -100,10 +100,15 @@ export default function Checkout({ cart = [], onClearCart }) {
           items: [...cart],
           subtotal,
           total,
-          fulfillment: formData.fulfillment
+          fulfillment: formData.fulfillment,
+          createdAt: new Date().toISOString()
         };
         
         setConfirmation(orderSnapshot);
+        
+        if (onCreateOrder) {
+          onCreateOrder(orderSnapshot);
+        }
         
         // Clear global cart safely
         if (onClearCart) onClearCart();
@@ -140,9 +145,12 @@ export default function Checkout({ cart = [], onClearCart }) {
               </div>
             </div>
             
-            <div className="confirmation-actions">
-              <Button to="/menu" variant="primary">
-                Return to Menu
+            <div className="confirmation-actions" style={{ display: 'flex', gap: 'var(--space-4)', justifyContent: 'center' }}>
+              <Button to={`/orders/${confirmation.reference}`} variant="primary">
+                View Order
+              </Button>
+              <Button to="/menu" variant="outline">
+                Continue Shopping
               </Button>
             </div>
           </div>

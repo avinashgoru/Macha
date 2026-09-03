@@ -6,14 +6,14 @@ import Button from '../../components/buttons/Button/Button';
 import EmptyState from '../../components/common/EmptyState/EmptyState';
 import QuantityControl from '../../components/forms/QuantityControl/QuantityControl';
 import OptionGroup from '../../components/forms/OptionGroup/OptionGroup';
-import { products } from '../../data/products';
+import { productService } from '../../services/productService';
 import { formatCurrency } from '../../utils/formatCurrency';
 import './ProductDetail.css';
 
-export default function ProductDetail({ onAddToCart }) {
+export default function ProductDetail({ onAddToCart, favorites = [], onToggleFavorite, preferences = {} }) {
   const { productId } = useParams();
   const navigate = useNavigate();
-  const product = products.find(p => p.id === productId);
+  const product = productService.getProductById(productId);
 
   const [activeProductId, setActiveProductId] = useState(productId);
   
@@ -21,7 +21,12 @@ export default function ProductDetail({ onAddToCart }) {
   const [selectedOptions, setSelectedOptions] = useState(() => {
     const initial = {};
     if (product && product.options) {
-      product.options.forEach(opt => initial[opt.id] = opt.defaultChoice);
+      product.options.forEach(opt => {
+        // Check if preferred choice exists and is a valid option for THIS product
+        const preferredChoice = preferences[opt.id];
+        const isValidPreference = preferredChoice && opt.choices.some(c => c.id === preferredChoice);
+        initial[opt.id] = isValidPreference ? preferredChoice : opt.defaultChoice;
+      });
     }
     return initial;
   });
@@ -36,7 +41,9 @@ export default function ProductDetail({ onAddToCart }) {
     const initialOptions = {};
     if (product && product.options) {
       product.options.forEach(opt => {
-        initialOptions[opt.id] = opt.defaultChoice;
+        const preferredChoice = preferences[opt.id];
+        const isValidPreference = preferredChoice && opt.choices.some(c => c.id === preferredChoice);
+        initialOptions[opt.id] = isValidPreference ? preferredChoice : opt.defaultChoice;
       });
     }
     setSelectedOptions(initialOptions);
@@ -152,7 +159,22 @@ export default function ProductDetail({ onAddToCart }) {
 
           <div className="product-detail-info">
             <span className="product-detail-category uppercase-tracking">{product.category}</span>
-            <h1 className="product-detail-title">{product.name}</h1>
+            <div className="product-detail-title-row">
+              <h1 className="product-detail-title">{product.name}</h1>
+              {onToggleFavorite && (
+                <button 
+                  type="button"
+                  className={`product-detail-favorite-button ${favorites.includes(product.id) ? 'is-favorite' : ''}`}
+                  onClick={() => onToggleFavorite(product.id)}
+                  aria-pressed={favorites.includes(product.id)}
+                  aria-label={favorites.includes(product.id) ? `Remove ${product.name} from favorites` : `Add ${product.name} to favorites`}
+                >
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill={favorites.includes(product.id) ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                </button>
+              )}
+            </div>
             <div className="product-detail-price">{formatCurrency(unitPrice)}</div>
             
             <p className="product-detail-description">

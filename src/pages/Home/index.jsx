@@ -3,8 +3,9 @@ import BestSellers from '../../sections/home/BestSellers/BestSellers';
 import BrandBanner from '../../sections/home/BrandBanner/BrandBanner';
 import Information from '../../sections/home/Information/Information';
 import SEO from '../../components/common/SEO/SEO';
+import { config } from '../../config';
 
-export default function Home() {
+export default function Home({ favorites = [], onToggleFavorite }) {
   return (
     <>
       <SEO 
@@ -15,11 +16,11 @@ export default function Home() {
           "@type": "CafeOrCoffeeShop",
           "name": "MACHÁ",
           "description": "Premium Ceremonial Grade Matcha",
-          "url": import.meta.env.VITE_SITE_URL || ""
+          "url": config.siteUrl
         }}
       />
       <Hero />
-      <BestSellers />
+      <BestSellers favorites={favorites} onToggleFavorite={onToggleFavorite} />
       <BrandBanner />
       <Information />
     </>

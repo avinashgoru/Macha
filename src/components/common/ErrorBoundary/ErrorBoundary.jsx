@@ -1,6 +1,7 @@
 import React from 'react';
+import { logger } from '../../../utils/logger';
+import EmptyState from '../EmptyState/EmptyState';
 import './ErrorBoundary.css';
-import Button from '../../buttons/Button/Button';
 
 export default class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -13,24 +14,29 @@ export default class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    // In a production app, log this to an error reporting service
-    console.error("ErrorBoundary caught an error", error, errorInfo);
+    logger.logError(error, { 
+      componentStack: errorInfo?.componentStack,
+      boundary: 'ErrorBoundary'
+    });
   }
+
+  handleRecovery = () => {
+    // Safe fallback action: return to home.
+    // This breaks out of infinite route-crash loops.
+    window.location.href = '/';
+  };
 
   render() {
     if (this.state.hasError) {
       return (
-        <div className="error-boundary-container container" role="alert">
-          <div className="error-boundary-content">
-            <h1 className="error-boundary-title">Something went wrong</h1>
-            <p className="error-boundary-message text-muted">
-              We apologize for the inconvenience. Please try reloading the page.
-            </p>
-            <div className="error-boundary-actions">
-              <Button variant="primary" onClick={() => window.location.reload()}>
-                Reload Page
-              </Button>
-            </div>
+        <div className="error-boundary-wrapper" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="container" style={{ paddingTop: 'var(--space-12)' }}>
+            <EmptyState 
+              title="Something went wrong"
+              message="We apologize for the inconvenience. A technical error has occurred."
+              actionText="Return to Home"
+              onAction={this.handleRecovery}
+            />
           </div>
         </div>
       );

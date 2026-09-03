@@ -1,0 +1,148 @@
+.about-page {
+  display: flex;
+  flex-direction: column;
+}
+
+/* SECTION 1: ABOUT HERO */
+.about-hero {
+  padding: var(--space-16) 0 var(--space-12);
+  text-align: center;
+  background-color: var(--color-background);
+}
+
+.about-hero-title {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-4);
+  color: var(--color-primary-dark);
+}
+
+/* SECTION 2: PHILOSOPHY */
+.about-philosophy {
+  padding: var(--space-8) 0 var(--space-12);
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.about-philosophy-text {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  font-weight: 400;
+}
+
+/* SECTION 3: DIFFERENTIATORS */
+.about-differentiators {
+  padding: var(--space-12) 0;
+  background-color: var(--color-surface);
+}
+
+.differentiators-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+.differentiator-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.diff-number {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.diff-title {
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-2);
+}
+
+/* SECTION 4: EDITORIAL STORY */
+.about-story {
+  padding: var(--space-16) 0;
+}
+
+.story-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.story-content {
+  padding-right: var(--space-6);
+}
+
+.story-visual {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.story-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* SECTION 5: QUALITY PROMISE & CTA */
+.about-promise {
+  padding: var(--space-12) 0 var(--space-16);
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.promise-text {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+/* Responsive Overrides */
+@media (max-width: 1023px) {
+  .story-layout {
+    gap: var(--space-6);
+  }
+  .story-content {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-hero {
+    padding: var(--space-12) 0 var(--space-8);
+  }
+  
+  .about-philosophy-text {
+    font-size: 1.5rem;
+  }
+  
+  .differentiators-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  
+  .story-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  
+  .story-visual {
+    order: -1; /* Image appears first on mobile */
+  }
+}

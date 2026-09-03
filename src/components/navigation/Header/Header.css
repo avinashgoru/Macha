@@ -20,6 +20,13 @@
   justify-content: flex-start;
 }
 
+.desktop-menu-container {
+  flex: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .header-nav-section {
   flex: 2;
   display: flex;
@@ -126,32 +133,33 @@
     position: relative;
   }
 
-  .header-nav-section, .header-cta-section {
+  .desktop-menu-container {
     display: none;
     position: absolute;
+    top: 100%;
     left: 0;
     width: 100%;
     background-color: var(--color-surface);
     padding: var(--space-4) var(--container-padding);
     z-index: 100;
+    flex-direction: column;
+    gap: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
   }
   
-  .header-nav-section.is-open {
+  .desktop-menu-container.is-open {
+    display: flex;
+  }
+
+  .header-nav-section {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    top: 100%;
-    border-bottom: 1px solid var(--color-border);
-    box-shadow: var(--shadow-sm);
   }
   
-  /* We will just put the CTA inside the nav dropdown on mobile for simplicity, 
-     or position it below the nav */
-  .header-cta-section.is-open {
+  .header-cta-section {
     display: flex;
-    top: calc(100% + 220px); /* rough offset below nav links */
-    border-bottom: 1px solid var(--color-border);
-    box-shadow: var(--shadow-sm);
     justify-content: flex-start;
   }
   

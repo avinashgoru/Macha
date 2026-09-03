@@ -1,9 +1,9 @@
 import React from 'react';
-import { bestSellers } from '../../../data/bestSellers';
+import { productService } from '../../../services/productService';
 import ProductCard from '../../../components/cards/ProductCard/ProductCard';
 import './BestSellers.css';
 
-export default function BestSellers() {
+export default function BestSellers({ favorites = [], onToggleFavorite }) {
   return (
     <section className="best-sellers-section" aria-labelledby="best-sellers-heading">
       <div className="container">
@@ -18,8 +18,13 @@ export default function BestSellers() {
         </div>
 
         <div className="best-sellers-grid">
-          {bestSellers.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {productService.getBestSellers().map((product) => (
+            <ProductCard 
+              key={product.id} 
+              product={product} 
+              isFavorite={favorites.includes(product.id)}
+              onToggleFavorite={onToggleFavorite}
+            />
           ))}
         </div>
 

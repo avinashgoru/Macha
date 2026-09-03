@@ -43,14 +43,16 @@ export default function Header({ cartCount = 0 }) {
           <span className="hamburger-line"></span>
         </button>
 
-        <nav id="primary-navigation" className={`header-nav-section ${isMobileMenuOpen ? 'is-open' : ''}`} aria-label="Main Navigation">
-          <NavigationLinks />
-        </nav>
-        
-        <div className={`header-cta-section flex justify-center items-center ${isMobileMenuOpen ? 'is-open' : ''}`}>
-          <Button to="/order" variant="primary">
-            {cartCount > 0 ? `Order Now (${cartCount})` : 'Order Now'}
-          </Button>
+        <div className={`desktop-menu-container ${isMobileMenuOpen ? 'is-open' : ''}`}>
+          <nav id="primary-navigation" className="header-nav-section" aria-label="Main Navigation">
+            <NavigationLinks />
+          </nav>
+          
+          <div className="header-cta-section flex justify-center items-center">
+            <Button to="/order" variant="primary">
+              {cartCount > 0 ? `Order Now (${cartCount})` : 'Order Now'}
+            </Button>
+          </div>
         </div>
       </div>
     </header>

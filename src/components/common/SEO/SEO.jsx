@@ -1,11 +1,14 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { config } from '../../../config';
 
-export default function SEO({ title, description, schema }) {
+export default function SEO({ 
+  title = "MACHÁ — The Future of Premium Matcha",
+  description = "Experience the finest ceremonial grade matcha and specialty roasted teas. Modern café culture meets ancient tradition.",
+  schema
+}) {
   const location = useLocation();
-  // Safe production domain architecture.
-  // Requires VITE_SITE_URL in production environment (e.g. https://macha.com)
-  const siteUrl = import.meta.env.VITE_SITE_URL || '';
+  const siteUrl = config.siteUrl;
   const canonicalUrl = `${siteUrl}${location.pathname}`;
 
   useEffect(() => {

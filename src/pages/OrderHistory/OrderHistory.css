@@ -1,0 +1,157 @@
+.order-history-page {
+  padding: var(--space-8) 0 var(--space-16);
+  min-height: 70vh;
+}
+
+.empty-history-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-history-layout {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.order-history-header {
+  margin-bottom: var(--space-8);
+  text-align: center;
+}
+
+.order-history-header .text-h2 {
+  margin-bottom: var(--space-2);
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.order-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.order-card:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: var(--color-text-muted);
+}
+
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.order-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.order-reference {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--color-text);
+}
+
+.order-date {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.order-status-badge {
+  background-color: var(--color-primary-light);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.order-card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.order-card-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.order-summary-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-summary-detail .detail-label {
+  font-size: 0.875rem;
+}
+
+.order-summary-detail .detail-value {
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.order-summary-detail .font-medium {
+  font-weight: 600;
+}
+
+.order-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-2);
+}
+
+.order-details-link {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.order-details-link:hover {
+  background-color: var(--color-primary-light);
+  color: white;
+  border-color: var(--color-primary-light);
+}
+
+/* Tablet (768px+) */
+@media (min-width: 768px) {
+  .order-history-header {
+    text-align: left;
+  }
+  
+  .order-card-summary {
+    flex-direction: row;
+    gap: var(--space-8);
+  }
+
+  .order-summary-detail {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+}
