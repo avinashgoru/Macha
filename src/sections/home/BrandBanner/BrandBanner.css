@@ -1,0 +1,76 @@
+.brand-banner-section {
+  width: 100%;
+  background-color: var(--color-primary-dark);
+  color: var(--color-background); /* Cream text on deep green */
+  padding: 8rem 0; /* Huge padding for maximum editorial breathing room */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-banner-container {
+  max-width: 800px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand-banner-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: var(--space-6);
+  color: var(--color-background);
+  opacity: 0.7;
+}
+
+.brand-banner-statement {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-8);
+  color: var(--color-background);
+}
+
+.brand-banner-statement .italic {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-accent); /* Warm organic contrast against the deep green */
+}
+
+.brand-banner-description {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.8;
+  max-width: 540px;
+  margin: 0 auto;
+  opacity: 0.85;
+  color: var(--color-background);
+}
+
+/* ========================================================= */
+/* TABLET RESPONSIVE ADAPTATION (768px - 1023px) */
+/* ========================================================= */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .brand-banner-section {
+    padding: var(--space-12) 0;
+  }
+}
+
+/* ========================================================= */
+/* MOBILE RESPONSIVE ADAPTATION (max-width: 767px) */
+/* ========================================================= */
+@media (max-width: 767px) {
+  .brand-banner-section {
+    padding: var(--space-12) 0;
+  }
+}

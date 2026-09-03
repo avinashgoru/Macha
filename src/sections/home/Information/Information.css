@@ -1,0 +1,107 @@
+.info-section {
+  width: 100%;
+  padding: var(--space-12) 0 var(--space-16) 0;
+  background-color: var(--color-background); /* Back to cream to contrast the dark Brand Banner */
+  border-bottom: 1px solid var(--color-border);
+}
+
+.info-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.info-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+}
+
+.info-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 400;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.info-divider {
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-primary);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+  width: 100%;
+}
+
+/* ========================================================= */
+/* LAPTOP RESPONSIVE ADAPTATION (1024px - 1279px) */
+/* ========================================================= */
+@media (max-width: 1279px) {
+  .info-grid {
+    gap: var(--space-4);
+  }
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+}
+
+.info-card-title {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.info-card-description {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ========================================================= */
+/* TABLET RESPONSIVE ADAPTATION (768px - 1023px) */
+/* ========================================================= */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .info-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+  
+  .info-grid > *:last-child {
+    grid-column: span 2;
+    text-align: center;
+    align-items: center;
+    max-width: 60%;
+    margin: 0 auto;
+  }
+}
+
+/* ========================================================= */
+/* MOBILE RESPONSIVE ADAPTATION (max-width: 767px) */
+/* ========================================================= */
+@media (max-width: 767px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  
+  .info-card {
+    text-align: center;
+    align-items: center;
+  }
+}

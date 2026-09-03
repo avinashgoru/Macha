@@ -1,0 +1,163 @@
+/* Header Wrapper: Full width, background, subtle bottom border to separate from content */
+.header-wrapper {
+  width: 100%;
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+}
+
+/* Header Container: Constrains width, sets height and layout */
+.header-container {
+  height: 90px; /* Generous editorial height */
+}
+
+/* Sections for flex balance (using flex: 1 ensures the center nav is truly centered) */
+.header-logo-section {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.header-nav-section {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.header-cta-section {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Logo Treatment */
+.logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--color-primary-dark);
+  transition: opacity var(--transition-normal);
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* Navigation Links */
+.nav-links {
+  gap: var(--space-5); /* Generous spacing between items */
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.875rem; /* 14px for refined look */
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text);
+  padding: var(--space-2) 0;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-normal);
+}
+
+.nav-link:hover {
+  color: var(--color-primary);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Active State */
+.nav-link-active {
+  color: var(--color-primary);
+}
+
+.nav-link-active::after {
+  transform: scaleX(1);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+/* ========================================================= */
+/* LAPTOP RESPONSIVE ADAPTATION (1024px - 1279px) */
+/* ========================================================= */
+@media (max-width: 1279px) {
+  .nav-links {
+    gap: var(--space-3);
+  }
+}
+
+/* ========================================================= */
+/* TABLET & MOBILE RESPONSIVE ADAPTATION (max-width: 1023px) */
+/* ========================================================= */
+@media (max-width: 1023px) {
+  .mobile-menu-toggle {
+    display: flex;
+  }
+  
+  .header-wrapper {
+    position: relative;
+  }
+
+  .header-nav-section, .header-cta-section {
+    display: none;
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-surface);
+    padding: var(--space-4) var(--container-padding);
+    z-index: 100;
+  }
+  
+  .header-nav-section.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    top: 100%;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  /* We will just put the CTA inside the nav dropdown on mobile for simplicity, 
+     or position it below the nav */
+  .header-cta-section.is-open {
+    display: flex;
+    top: calc(100% + 220px); /* rough offset below nav links */
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    justify-content: flex-start;
+  }
+  
+  .nav-links {
+    flex-direction: column;
+    gap: var(--space-4);
+    width: 100%;
+  }
+}

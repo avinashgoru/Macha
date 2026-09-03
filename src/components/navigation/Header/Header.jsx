@@ -1,0 +1,56 @@
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import Logo from '../Logo/Logo';
+import NavigationLinks from '../NavigationLinks/NavigationLinks';
+import Button from '../../buttons/Button/Button';
+import './Header.css';
+
+export default function Header() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === 'Escape' && isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [isMobileMenuOpen]);
+
+  return (
+    <header className="header-wrapper">
+      <div className="container header-container flex justify-between items-center">
+        <div className="header-logo-section">
+          <Logo />
+        </div>
+        
+        <button 
+          className="mobile-menu-toggle" 
+          aria-expanded={isMobileMenuOpen} 
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
+          aria-label="Toggle navigation"
+          aria-controls="primary-navigation"
+        >
+          <span className="hamburger-line"></span>
+          <span className="hamburger-line"></span>
+        </button>
+
+        <nav id="primary-navigation" className={`header-nav-section ${isMobileMenuOpen ? 'is-open' : ''}`} aria-label="Main Navigation">
+          <NavigationLinks />
+        </nav>
+        
+        <div className={`header-cta-section flex justify-center items-center ${isMobileMenuOpen ? 'is-open' : ''}`}>
+          <Button to="/order" variant="primary">
+            Order Now
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+}

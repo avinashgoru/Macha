@@ -1,0 +1,207 @@
+/* Hero Section */
+.hero-section {
+  width: 100%;
+  padding: var(--space-8) 0 var(--space-12) 0;
+  background-color: var(--color-background);
+  overflow: hidden;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: calc(100vh - 90px); /* Fill remaining viewport minus header */
+}
+
+/* Content Area */
+.hero-content {
+  flex: 1;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  z-index: 10;
+  animation: fade-in-up 0.8s ease forwards;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: var(--space-2);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  color: var(--color-text);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.hero-title .italic {
+  font-style: italic;
+}
+
+.hero-description {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  max-width: 480px;
+  margin-bottom: var(--space-2);
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  margin-top: var(--space-2);
+}
+
+/* Visual Area */
+.hero-visual {
+  flex: 1.1; /* Gives image slightly more breathing room */
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  animation: fade-in 1.2s ease forwards;
+}
+
+.hero-image-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  height: 700px;
+  border-radius: var(--radius-xl);
+  overflow: visible; 
+  transform: translateZ(0);
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  transition: transform 10s ease; /* Subtle slow zoom */
+}
+
+.hero-image-wrapper:hover .hero-image {
+  transform: scale(1.02);
+}
+
+/* Premium Badge styling */
+.hero-badge {
+  position: absolute;
+  bottom: var(--space-6);
+  left: -2rem; /* Overlapping the image */
+  background-color: var(--color-surface);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  z-index: 20;
+  border: 1px solid var(--color-border);
+  transition: transform var(--transition-normal);
+}
+
+.hero-image-wrapper:hover .hero-badge {
+  transform: translateY(-4px);
+}
+
+.badge-text {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-primary-dark);
+}
+
+/* Simple minimal entrance animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========================================================= */
+/* LAPTOP RESPONSIVE ADAPTATION (1024px - 1279px) */
+/* ========================================================= */
+@media (max-width: 1279px) {
+  .hero-container {
+    gap: var(--space-5);
+  }
+  
+  .hero-image-wrapper {
+    height: 550px;
+  }
+}
+
+/* ========================================================= */
+/* TABLET RESPONSIVE ADAPTATION (768px - 1023px) */
+/* ========================================================= */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-container {
+    gap: var(--space-4);
+    align-items: center;
+  }
+  
+  .hero-title {
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+  }
+
+  .hero-image-wrapper {
+    height: 480px;
+    width: 100%;
+  }
+}
+
+/* ========================================================= */
+/* MOBILE RESPONSIVE ADAPTATION (max-width: 767px) */
+/* ========================================================= */
+@media (max-width: 767px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+  
+  .hero-content {
+    align-items: center;
+    text-align: center;
+  }
+  
+  .hero-title {
+    font-size: clamp(3rem, 12vw, 4rem); /* Extra scaling for small screens */
+  }
+  
+  .hero-cta-group {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .hero-image-wrapper {
+    width: 100%;
+    height: 450px;
+    margin-top: var(--space-4);
+  }
+}

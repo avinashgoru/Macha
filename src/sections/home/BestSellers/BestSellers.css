@@ -1,0 +1,70 @@
+.best-sellers-section {
+  width: 100%;
+  padding: var(--space-12) 0;
+  background-color: var(--color-surface); /* Clean white background to subtly contrast the cream hero */
+}
+
+.best-sellers-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: var(--space-8);
+  gap: var(--space-3);
+}
+
+.best-sellers-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 400;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.best-sellers-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.best-sellers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  width: 100%;
+}
+
+/* ========================================================= */
+/* LAPTOP RESPONSIVE ADAPTATION (1024px - 1279px) */
+/* ========================================================= */
+@media (max-width: 1279px) {
+  .best-sellers-grid {
+    gap: var(--space-4);
+  }
+}
+
+/* ========================================================= */
+/* TABLET RESPONSIVE ADAPTATION (768px - 1023px) */
+/* ========================================================= */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .best-sellers-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+  
+  /* Make the first item span both columns to balance 3 items */
+  .best-sellers-grid > *:first-child {
+    grid-column: span 2;
+  }
+}
+
+/* ========================================================= */
+/* MOBILE RESPONSIVE ADAPTATION (max-width: 767px) */
+/* ========================================================= */
+@media (max-width: 767px) {
+  .best-sellers-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+}

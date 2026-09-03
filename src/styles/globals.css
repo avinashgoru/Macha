@@ -1,0 +1,25 @@
+@import './reset.css';
+@import './variables.css';
+@import './typography.css';
+@import './utilities.css';
+
+body {
+  background-color: var(--color-background);
+  min-height: 100vh;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* Ensure focus states are visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
