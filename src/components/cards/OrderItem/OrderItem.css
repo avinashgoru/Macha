@@ -1,0 +1,126 @@
+.order-item {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.order-item-image-wrapper {
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-surface-hover);
+}
+
+.order-item-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.order-item-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.order-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-1);
+}
+
+.order-item-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.order-item-link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.order-item-link:hover {
+  text-decoration: underline;
+}
+
+.order-item-remove {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: var(--space-1);
+  margin: calc(var(--space-1) * -1);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.order-item-remove:hover {
+  color: var(--color-text);
+}
+
+.order-item-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: 0.875rem;
+}
+
+.order-item-option-badge {
+  background-color: var(--color-surface-hover);
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.order-item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: auto;
+}
+
+.order-item-price-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.order-item-total {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.order-item-unit {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 767px) {
+  .order-item {
+    gap: var(--space-3);
+  }
+  
+  .order-item-image-wrapper {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .order-item-title {
+    font-size: 1.125rem;
+  }
+  
+  .order-item-footer {
+    align-items: center;
+  }
+}

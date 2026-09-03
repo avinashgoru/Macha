@@ -20,15 +20,15 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="error-boundary-container container">
+        <div className="error-boundary-container container" role="alert">
           <div className="error-boundary-content">
             <h1 className="error-boundary-title">Something went wrong</h1>
             <p className="error-boundary-message text-muted">
-              We apologize for the inconvenience. Please try refreshing the page.
+              We apologize for the inconvenience. Please try reloading the page.
             </p>
             <div className="error-boundary-actions">
-              <Button to="/" variant="primary" onClick={() => window.location.reload()}>
-                Refresh Page
+              <Button variant="primary" onClick={() => window.location.reload()}>
+                Reload Page
               </Button>
             </div>
           </div>

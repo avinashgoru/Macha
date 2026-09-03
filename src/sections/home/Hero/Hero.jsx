@@ -1,5 +1,6 @@
 import React from 'react';
 import Button from '../../../components/buttons/Button/Button';
+import SafeImage from '../../../components/common/SafeImage/SafeImage';
 import './Hero.css';
 import heroImage from '../../../assets/images/hero/hero-matcha.jpg';
 
@@ -32,7 +33,7 @@ export default function Hero() {
 
         <div className="hero-visual">
           <div className="hero-image-wrapper">
-            <img 
+            <SafeImage 
               src={heroImage} 
               alt="Premium iced matcha latte in a beautifully lit minimalist cafe" 
               className="hero-image"

@@ -5,13 +5,15 @@ import NavigationLinks from '../NavigationLinks/NavigationLinks';
 import Button from '../../buttons/Button/Button';
 import './Header.css';
 
-export default function Header() {
+export default function Header({ cartCount = 0 }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const [prevPathname, setPrevPathname] = useState(location.pathname);
 
-  useEffect(() => {
+  if (location.pathname !== prevPathname) {
     setIsMobileMenuOpen(false);
-  }, [location.pathname]);
+    setPrevPathname(location.pathname);
+  }
 
   useEffect(() => {
     const handleEscape = (e) => {
@@ -47,7 +49,7 @@ export default function Header() {
         
         <div className={`header-cta-section flex justify-center items-center ${isMobileMenuOpen ? 'is-open' : ''}`}>
           <Button to="/order" variant="primary">
-            Order Now
+            {cartCount > 0 ? `Order Now (${cartCount})` : 'Order Now'}
           </Button>
         </div>
       </div>

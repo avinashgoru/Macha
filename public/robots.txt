@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Note: Add Sitemap URL once production domain is configured.
+# Sitemap: https://{{VITE_SITE_URL}}/sitemap.xml

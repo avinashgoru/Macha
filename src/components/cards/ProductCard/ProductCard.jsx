@@ -1,5 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SafeImage from '../../common/SafeImage/SafeImage';
+import { formatCurrency } from '../../../utils/formatCurrency';
 import './ProductCard.css';
 
 export default function ProductCard({ product }) {
@@ -7,7 +9,7 @@ export default function ProductCard({ product }) {
     <article className="product-card">
       <Link to={product.href} className="product-card-link" tabIndex="-1" aria-hidden="true">
         <div className="product-image-container">
-          <img 
+          <SafeImage 
             src={product.image} 
             alt="" 
             className="product-image"
@@ -27,7 +29,7 @@ export default function ProductCard({ product }) {
               {product.name}
             </Link>
           </h3>
-          <span className="product-price">{product.price}</span>
+          <span className="product-price">{formatCurrency(product.price)}</span>
         </div>
         <p className="product-description text-muted">
           {product.description}
